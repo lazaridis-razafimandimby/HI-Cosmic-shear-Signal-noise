@@ -1,5 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
 import camb
 from camb import model
 import pandas as pd
@@ -41,33 +40,9 @@ data = pd.DataFrame({"k (Mpc^-1)": k, "P_z0 (Mpc^3 )": P_k_0})
 data.to_csv("P_matter_z0.csv", index=False)
 print("P_matter_z0.csv --> Saved Successfully!")
 
-z_tab = np.arange(0, 10, 0.1)
-D_tab = np.array([D(1/(1 + zp)) for zp in z_tab])
+z_chi = np.linspace(0, 10, 1000)
+D_tab = np.array([D(1/(1 + zp)) for zp in z_chi])
 
-D_data = pd.DataFrame({"z": z_tab, "D": D_tab})
+D_data = pd.DataFrame({"z": z_chi, "D": D_tab})
 D_data.to_csv("D_z.csv", index=False)
 print("D_z.csv --> Saved Successfully!")
-
-
-fig, ax = plt.subplots(1, 2, figsize=(13, 5))
-
-ax[0].plot(k, P_k_0, linewidth=2)
-
-ax[0].set_xscale("log")
-ax[0].set_yscale("log")
-
-ax[0].set_xlabel(r"$k\ [\mathrm{Mpc}^{-1}]$")
-ax[0].set_ylabel(r"$P(k,z=0)\ [\mathrm{Mpc}^3]$")
-
-ax[0].set_title("Linear Matter Power Spectrum at z = 0")
-
-ax[1].plot(z_tab, D_tab, linewidth=2)
-
-ax[1].set_xlabel(r"$z$")
-ax[1].set_ylabel(r"$D(z)$")
-
-ax[1].set_xlim(-0.1, 6)
-
-ax[1].set_title("Linear Growth Factor")
-
-plt.show()
